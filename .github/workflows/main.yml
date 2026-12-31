@@ -10,6 +10,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 9.8.0 }
       - run: unzip tnt42-project.zip
+      - run: sed -i -e '/SoundType;/d' -e 's/\.sound(SoundType\.GRASS)//' tnt42/src/main/java/tnt42/TntMod.java
       - run: gradle build
         working-directory: tnt42
       - uses: actions/upload-artifact@v4
